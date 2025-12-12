@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
+import { cn } from "@/lib/utils";
 import {
   InputGroup,
   InputGroupAddon,
@@ -9,9 +10,15 @@ import {
 } from "@/components/ui/input-group";
 import { Search } from "lucide-react";
 
-export function SearchBar({ initialQuery }: { initialQuery: string }) {
+type SearchBarProps = {
+  initialQuery: string;
+  size?: "default" | "large";
+};
+
+export function SearchBar({ initialQuery, size = "default" }: SearchBarProps) {
   const router = useRouter();
   const [query, setQuery] = React.useState(initialQuery);
+  const isLarge = size === "large";
 
   // If user navigates and q changes, keep input in sync.
   React.useEffect(() => {
@@ -25,7 +32,7 @@ export function SearchBar({ initialQuery }: { initialQuery: string }) {
   }
 
   return (
-    <InputGroup>
+    <InputGroup className={cn(isLarge && "h-16")}>
       <InputGroupInput
         value={query}
         onChange={(e) => setQuery(e.target.value)}
@@ -36,6 +43,9 @@ export function SearchBar({ initialQuery }: { initialQuery: string }) {
           }
         }}
         placeholder="Search..."
+        className={cn(
+          isLarge && "h-full px-4 py-4 text-lg leading-tight md:text-base"
+        )}
       />
       <InputGroupAddon
         role="button"
@@ -50,7 +60,10 @@ export function SearchBar({ initialQuery }: { initialQuery: string }) {
             submit();
           }
         }}
-        className="cursor-pointer"
+        className={cn(
+          "cursor-pointer",
+          isLarge && "px-4 py-3 text-lg [&>svg]:size-5"
+        )}
         aria-label="Search"
       >
         <Search />
