@@ -16,8 +16,8 @@ export default async function Page({
   }
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="max-w-2xl mx-auto">
+    <div className="p-6 space-y-4">
+      <div className="w-full max-w-2xl md:mx-w-[66vw] mx-auto">
         <SearchBar initialQuery={query} />
       </div>
 
