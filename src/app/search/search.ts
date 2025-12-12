@@ -35,8 +35,12 @@ async function getAnswer(
     },
   });
 
-  const a = answerSchema.parse(JSON.parse(response.text));
-  return a.answer;
+  const responseText = response.text;
+  if (!responseText) {
+    throw new Error("Gemini returned an empty response");
+  }
+
+  return answerSchema.parse(JSON.parse(responseText));
 }
 
 async function exaSearch(query: string) {
@@ -46,11 +50,27 @@ async function exaSearch(query: string) {
 
 export async function search(query: string) {
   const exaResults = await exaSearch(query);
-  const results = [];
-  for (const result of exaResults.results) {
-    const { id, title, text, url, publishedDate } = result;
-    const answer = await getAnswer(query, { title, text });
-    results.push({ id, title, text, url, publishedDate, answer });
-  }
-  return results;
+
+  const results = await Promise.all(
+    exaResults.results.map(async (result) => {
+      const { id, title, text, url, publishedDate } = result;
+      const normalizedTitle = title ?? "Untitled";
+      const { answer, relevant } = await getAnswer(query, {
+        title: normalizedTitle,
+        text,
+      });
+
+      return {
+        id,
+        title: normalizedTitle,
+        text,
+        url,
+        publishedDate,
+        answer,
+        relevant,
+      };
+    })
+  );
+
+  return results.filter((a) => a.relevant);
 }
