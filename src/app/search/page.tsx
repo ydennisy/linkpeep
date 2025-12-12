@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
-import { search } from "./search";
-import { SearchBar } from "./SearchBar";
+import { SearchBar } from "./components/SearchBar";
+import { Results } from "./components/Results";
+import { SearchLoading } from "./components/SearchLoading";
 
 export default async function Page({
   searchParams,
@@ -12,7 +14,6 @@ export default async function Page({
   if (!query) {
     return redirect("/");
   }
-  const { result } = await search(query);
 
   return (
     <div className="p-6 space-y-6">
@@ -20,21 +21,9 @@ export default async function Page({
         <SearchBar initialQuery={query} />
       </div>
 
-      <div className="max-w-2xl mx-auto">
-        <ul className="space-y-2">
-          {result.map((r) => (
-            <li key={r.id} className="border rounded-lg p-4">
-              <h3 className="font-medium">{r.title}</h3>
-              <a className="text-sm underline" href={r.url}>
-                {r.url}
-              </a>
-              <div className="text-xs text-muted-foreground">
-                <time>{r.publishedDate}</time>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <Suspense key={query} fallback={<SearchLoading />}>
+        <Results q={query} />
+      </Suspense>
     </div>
   );
 }
