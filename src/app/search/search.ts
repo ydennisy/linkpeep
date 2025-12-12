@@ -3,11 +3,10 @@ import * as z from "zod";
 import Exa from "exa-js";
 import { GoogleGenAI } from "@google/genai";
 
-const EXA_API_KEY = process.env.EXA_API_KEY;
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+import { config } from "@/config";
 
-const exa = new Exa(EXA_API_KEY);
-const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
+const exa = new Exa(config.exaApiKey);
+const ai = new GoogleGenAI({ apiKey: config.geminiApiKey });
 
 const answerSchema = z.object({
   answer: z.string().describe("How the webpage answers the query."),
