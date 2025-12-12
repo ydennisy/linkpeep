@@ -21,7 +21,7 @@ export default async function Page({
       </div>
 
       <div className="max-w-2xl mx-auto">
-        <ul className="space-y-4">
+        <ul className="space-y-2">
           {result.map((r) => (
             <li key={r.id} className="border rounded-lg p-4">
               <h3 className="font-medium">{r.title}</h3>
