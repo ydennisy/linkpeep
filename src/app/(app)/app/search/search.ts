@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import * as z from "zod";
 import Exa from "exa-js";
 import { GoogleGenAI } from "@google/genai";
+import { unstable_cache } from "next/cache";
 import { config } from "@/config";
 import { db, schema } from "@/db";
 
@@ -48,21 +49,38 @@ async function exaSearch(query: string) {
   return result;
 }
 
+// Cache Exa responses across users for 30 minutes.
+const cachedExaSearch = unstable_cache(exaSearch, ["exa-search"], {
+  revalidate: 60 * 30,
+  tags: ["exa-search"],
+});
+
+// Cache LLM answers for 6 hours; key off query + document identity + text.
+const cachedAnswer = unstable_cache(
+  async (query: string, resultId: string, title: string, text: string) => {
+    return getAnswer(query, { title, text });
+  },
+  ["answer"],
+  { revalidate: 60 * 60 * 6, tags: ["answer"] }
+);
+
 export async function search(query: string, opts: { userId: string }) {
   const id = randomUUID();
   await db
     .insert(schema.queriesTable)
     .values({ id, query, userId: opts.userId });
-  const exaResults = await exaSearch(query);
+  const exaResults = await cachedExaSearch(query);
 
   const results = await Promise.all(
     exaResults.results.map(async (result) => {
       const { id, title, text, url, publishedDate } = result;
       const normalizedTitle = title ?? "Untitled";
-      const { answer, relevant } = await getAnswer(query, {
-        title: normalizedTitle,
-        text,
-      });
+      const { answer, relevant } = await cachedAnswer(
+        query,
+        id ?? normalizedTitle,
+        normalizedTitle,
+        text
+      );
 
       return {
         id,
