@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "db:generate": "dotenvx run -f .env.local -- drizzle-kit generate",
-    "db:push": "dotenvx run -f .env.local -- drizzle-kit push",
+    "db:push": "rm dev.db && dotenvx run -f .env.local -- drizzle-kit push",
     "db:migrate": "dotenvx run -f .env.local -- drizzle-kit migrate",
     "db:studio": "dotenvx run -f .env.local -- drizzle-kit studio",
     "auth:generate": "dotenvx run -f .env.local -- npx @better-auth/cli generate",

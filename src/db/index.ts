@@ -12,4 +12,4 @@ const dbCredentials =
 const client = createClient(dbCredentials);
 const db = drizzle({ client, schema: { ...schema, ...authSchema } });
 
-export { db };
+export { db, schema };

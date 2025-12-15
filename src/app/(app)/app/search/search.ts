@@ -1,9 +1,10 @@
 import "server-only";
+import { randomUUID } from "node:crypto";
 import * as z from "zod";
 import Exa from "exa-js";
 import { GoogleGenAI } from "@google/genai";
-
 import { config } from "@/config";
+import { db, schema } from "@/db";
 
 const exa = new Exa(config.exaApiKey);
 const ai = new GoogleGenAI({ apiKey: config.geminiApiKey });
@@ -47,7 +48,11 @@ async function exaSearch(query: string) {
   return result;
 }
 
-export async function search(query: string) {
+export async function search(query: string, opts: { userId: string }) {
+  const id = randomUUID();
+  await db
+    .insert(schema.queriesTable)
+    .values({ id, query, userId: opts.userId });
   const exaResults = await exaSearch(query);
 
   const results = await Promise.all(

@@ -2,13 +2,13 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
+import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group";
-import { Search } from "lucide-react";
 
 type SearchBarProps = {
   initialQuery: string;
@@ -28,7 +28,7 @@ export function SearchBar({ initialQuery, size = "default" }: SearchBarProps) {
   function submit() {
     const trimmed = query.trim();
     if (!trimmed) return;
-    router.push(`/search?q=${encodeURIComponent(trimmed)}`);
+    router.push(`/app/search?q=${encodeURIComponent(trimmed)}`);
   }
 
   return (

@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
-import { SearchBar } from "./components/SearchBar";
-import { Results } from "./components/Results";
-import { SearchLoading } from "./components/SearchLoading";
+import { SearchBar } from "./components/search-bar";
+import { SearchResults } from "./components/search-results";
+import { SearchLoading } from "./components/search-loading";
 
 export default async function Page({
   searchParams,
@@ -22,7 +22,7 @@ export default async function Page({
       </div>
 
       <Suspense key={query} fallback={<SearchLoading />}>
-        <Results q={query} />
+        <SearchResults q={query} />
       </Suspense>
     </div>
   );

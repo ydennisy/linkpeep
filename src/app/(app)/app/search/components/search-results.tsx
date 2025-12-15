@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { search } from "../search";
+import { headers } from "next/headers";
 import {
   Card,
   CardContent,
@@ -7,6 +7,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { search } from "../search";
+import { auth } from "@/lib/auth";
 
 function formatDomain(url: string) {
   try {
@@ -23,8 +25,19 @@ function formatDate(d: string | undefined) {
   return new Intl.DateTimeFormat("en-GB", { dateStyle: "medium" }).format(date);
 }
 
-export async function Results({ q }: { q: string }) {
-  const results = await search(q);
+export async function SearchResults({ q }: { q: string }) {
+  const session = await auth.api.getSession({ headers: await headers() });
+  const userId = session?.user.id;
+
+  // Hard guard as this route must always be authed
+  if (!userId) {
+    // you can throw redirect("/login") in the parent layout already;
+    // here, just render nothing or a soft message if needed
+    console.error("No user ID!");
+    return null;
+  }
+
+  const results = await search(q, { userId });
 
   if (!results.length) {
     return (
@@ -43,7 +56,6 @@ export async function Results({ q }: { q: string }) {
         {results.map((r) => (
           <li key={r.id}>
             <Card className="transition-colors hover:bg-muted/40">
-              {/* Big click target */}
               <Link
                 href={r.url}
                 target="_blank"

@@ -1,7 +1,7 @@
-import { sqliteTable, text, integer } from "drizzle-orm/sqlite-core";
+import { sqliteTable, text } from "drizzle-orm/sqlite-core";
 
-export const todosTable = sqliteTable("todos", {
-  id: integer().primaryKey({ autoIncrement: true }),
-  description: text().notNull(),
-  completed: integer({ mode: "boolean" }).notNull().default(false),
+export const queriesTable = sqliteTable("queries", {
+  id: text().primaryKey(),
+  userId: text("user_id").notNull(),
+  query: text().notNull(),
 });
