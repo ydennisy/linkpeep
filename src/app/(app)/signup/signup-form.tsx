@@ -42,7 +42,11 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
     e.preventDefault();
     setBusy(true);
     setError(null);
-    const { error } = await authClient.signIn.email({ email, password });
+    const { error } = await authClient.signUp.email({
+      email,
+      password,
+      name: "optional",
+    });
     setBusy(false);
     if (error) setError(error.message || "Sign up failed");
     else router.replace(next);
@@ -73,11 +77,19 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
                 type="email"
                 placeholder="janedoe@example.com"
                 required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
               />
             </Field>
             <Field>
               <FieldLabel htmlFor="password">Password</FieldLabel>
-              <Input id="password" type="password" required />
+              <Input
+                id="password"
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
               <FieldDescription>
                 Must be at least 8 characters long.
               </FieldDescription>
