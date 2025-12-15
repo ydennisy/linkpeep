@@ -15,6 +15,7 @@ import {
 import {
   Field,
   FieldDescription,
+  FieldError,
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
@@ -55,7 +56,8 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
   async function onOAuth(provider: "google") {
     setBusy(true);
     setError(null);
-    await authClient.signIn.social({ provider });
+    const { error } = await authClient.signIn.social({ provider });
+    if (error) setError(error.message || "Sign up failed");
     setBusy(false);
   }
 
@@ -94,6 +96,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
                 Must be at least 8 characters long.
               </FieldDescription>
             </Field>
+            {error && <FieldError>{error}</FieldError>}
             <FieldGroup>
               <Field>
                 <Button type="submit" disabled={busy}>

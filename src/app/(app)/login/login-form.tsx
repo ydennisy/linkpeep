@@ -16,6 +16,7 @@ import {
 import {
   Field,
   FieldDescription,
+  FieldError,
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
@@ -40,20 +41,20 @@ export function LoginForm({
     e.preventDefault();
     setBusy(true);
     setError(null);
-    const { error } = await authClient.signUp.email({
+    const { error } = await authClient.signIn.email({
       email,
       password,
-      name: "optional",
     });
     setBusy(false);
-    if (error) setError(error.message || "Sign up failed");
+    if (error) setError(error.message || "Login failed");
     else router.replace(next);
   }
 
   async function onOAuth(provider: "google") {
     setBusy(true);
     setError(null);
-    await authClient.signIn.social({ provider });
+    const { error } = await authClient.signIn.social({ provider });
+    if (error) setError(error.message || "Login failed");
     setBusy(false);
   }
 
@@ -98,6 +99,7 @@ export function LoginForm({
                   onChange={(e) => setPassword(e.target.value)}
                 />
               </Field>
+              {error && <FieldError>{error}</FieldError>}
               <Field>
                 <Button type="submit" disabled={busy}>
                   Login
