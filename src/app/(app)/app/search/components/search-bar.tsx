@@ -1,24 +1,24 @@
-"use client";
+'use client';
 
-import * as React from "react";
-import { useRouter } from "next/navigation";
-import { Search } from "lucide-react";
-import { cn } from "@/lib/utils";
+import * as React from 'react';
+import { useRouter } from 'next/navigation';
+import { Search } from 'lucide-react';
+import { cn } from '@/lib/utils';
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@/components/ui/input-group";
+} from '@/components/ui/input-group';
 
 type SearchBarProps = {
   initialQuery: string;
-  size?: "default" | "large";
+  size?: 'default' | 'large';
 };
 
-export function SearchBar({ initialQuery, size = "default" }: SearchBarProps) {
+export function SearchBar({ initialQuery, size = 'default' }: SearchBarProps) {
   const router = useRouter();
   const [query, setQuery] = React.useState(initialQuery);
-  const isLarge = size === "large";
+  const isLarge = size === 'large';
 
   // If user navigates and q changes, keep input in sync.
   React.useEffect(() => {
@@ -32,19 +32,19 @@ export function SearchBar({ initialQuery, size = "default" }: SearchBarProps) {
   }
 
   return (
-    <InputGroup className={cn(isLarge && "h-16")}>
+    <InputGroup className={cn(isLarge && 'h-16')}>
       <InputGroupInput
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         onKeyDown={(e) => {
-          if (e.key === "Enter") {
+          if (e.key === 'Enter') {
             e.preventDefault();
             submit();
           }
         }}
         placeholder="Search..."
         className={cn(
-          isLarge && "h-full px-4 py-4 text-lg leading-tight md:text-base"
+          isLarge && 'h-full px-4 py-4 text-lg leading-tight md:text-base'
         )}
       />
       <InputGroupAddon
@@ -55,14 +55,14 @@ export function SearchBar({ initialQuery, size = "default" }: SearchBarProps) {
           submit();
         }}
         onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
+          if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
             submit();
           }
         }}
         className={cn(
-          "cursor-pointer",
-          isLarge && "px-4 py-3 text-lg [&>svg]:size-5"
+          'cursor-pointer',
+          isLarge && 'px-4 py-3 text-lg [&>svg]:size-5'
         )}
         aria-label="Search"
       >

@@ -1,32 +1,32 @@
-"use client";
+'use client';
 
-import * as React from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import Link from "next/link";
-import { createAuthClient } from "better-auth/react";
-import { Button } from "@/components/ui/button";
+import * as React from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import Link from 'next/link';
+import { createAuthClient } from 'better-auth/react';
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from '@/components/ui/card';
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+} from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
 
 const authClient = createAuthClient();
 
 export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
   const router = useRouter();
   const sp = useSearchParams();
-  const next = sp.get("next") || "/app";
+  const next = sp.get('next') || '/app';
 
   const { data: session } = authClient.useSession();
 
@@ -34,8 +34,8 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
     if (session) router.replace(next);
   }, [session, next, router]);
 
-  const [email, setEmail] = React.useState("");
-  const [password, setPassword] = React.useState("");
+  const [email, setEmail] = React.useState('');
+  const [password, setPassword] = React.useState('');
   const [error, setError] = React.useState<string | null>(null);
   const [busy, setBusy] = React.useState(false);
 
@@ -46,18 +46,18 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
     const { error } = await authClient.signUp.email({
       email,
       password,
-      name: "optional",
+      name: 'optional',
     });
     setBusy(false);
-    if (error) setError(error.message || "Sign up failed");
+    if (error) setError(error.message || 'Sign up failed');
     else router.replace(next);
   }
 
-  async function onOAuth(provider: "google") {
+  async function onOAuth(provider: 'google') {
     setBusy(true);
     setError(null);
     const { error } = await authClient.signIn.social({ provider });
-    if (error) setError(error.message || "Sign up failed");
+    if (error) setError(error.message || 'Sign up failed');
     setBusy(false);
   }
 
@@ -106,7 +106,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
                   variant="outline"
                   type="button"
                   disabled={busy}
-                  onClick={() => onOAuth("google")}
+                  onClick={() => onOAuth('google')}
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                     <path
@@ -117,7 +117,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
                   Sign up with Google
                 </Button>
                 <FieldDescription className="px-6 text-center">
-                  Already have an account?{" "}
+                  Already have an account?{' '}
                   <Link
                     href="/login"
                     className="underline-offset-4 hover:underline"

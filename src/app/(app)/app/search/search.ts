@@ -1,20 +1,20 @@
-import "server-only";
-import { randomUUID } from "node:crypto";
-import * as z from "zod";
-import Exa from "exa-js";
-import { GoogleGenAI } from "@google/genai";
-import { unstable_cache } from "next/cache";
-import { config } from "@/config";
-import { db, schema } from "@/db";
+import 'server-only';
+import { randomUUID } from 'node:crypto';
+import * as z from 'zod';
+import Exa from 'exa-js';
+import { GoogleGenAI } from '@google/genai';
+import { unstable_cache } from 'next/cache';
+import { config } from '@/config';
+import { db, schema } from '@/db';
 
 const exa = new Exa(config.exaApiKey);
 const ai = new GoogleGenAI({ apiKey: config.geminiApiKey });
 
 const answerSchema = z.object({
-  answer: z.string().describe("How the webpage answers the query."),
+  answer: z.string().describe('How the webpage answers the query.'),
   relevant: z
     .boolean()
-    .describe("Set to true only if the webpage is relevant to the query."),
+    .describe('Set to true only if the webpage is relevant to the query.'),
 });
 
 async function getAnswer(
@@ -25,20 +25,20 @@ async function getAnswer(
     `Given the following query: ${query}` +
     `And this webpage title: ${result.title}` +
     `and webpage content: ${result.text}` +
-    "Answer the query using ONLY the content if possible to do so.";
+    'Answer the query using ONLY the content if possible to do so.';
 
   const response = await ai.models.generateContent({
-    model: "gemini-2.5-flash",
+    model: 'gemini-2.5-flash',
     contents: prompt,
     config: {
-      responseMimeType: "application/json",
+      responseMimeType: 'application/json',
       responseJsonSchema: z.toJSONSchema(answerSchema),
     },
   });
 
   const responseText = response.text;
   if (!responseText) {
-    throw new Error("Gemini returned an empty response");
+    throw new Error('Gemini returned an empty response');
   }
 
   return answerSchema.parse(JSON.parse(responseText));
@@ -50,9 +50,9 @@ async function exaSearch(query: string) {
 }
 
 // Cache Exa responses across users for 30 minutes.
-const cachedExaSearch = unstable_cache(exaSearch, ["exa-search"], {
+const cachedExaSearch = unstable_cache(exaSearch, ['exa-search'], {
   revalidate: 60 * 30,
-  tags: ["exa-search"],
+  tags: ['exa-search'],
 });
 
 // Cache LLM answers for 6 hours; key off query + document identity + text.
@@ -60,8 +60,8 @@ const cachedAnswer = unstable_cache(
   async (query: string, resultId: string, title: string, text: string) => {
     return getAnswer(query, { title, text });
   },
-  ["answer"],
-  { revalidate: 60 * 60 * 6, tags: ["answer"] }
+  ['answer'],
+  { revalidate: 60 * 60 * 6, tags: ['answer'] }
 );
 
 export async function search(query: string, opts: { userId: string }) {
@@ -74,7 +74,7 @@ export async function search(query: string, opts: { userId: string }) {
   const results = await Promise.all(
     exaResults.results.map(async (result) => {
       const { id, title, text, url, publishedDate } = result;
-      const normalizedTitle = title ?? "Untitled";
+      const normalizedTitle = title ?? 'Untitled';
       const { answer, relevant } = await cachedAnswer(
         query,
         id ?? normalizedTitle,

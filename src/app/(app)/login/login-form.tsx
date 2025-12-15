@@ -1,39 +1,39 @@
-"use client";
+'use client';
 
-import * as React from "react";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { createAuthClient } from "better-auth/react";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import * as React from 'react';
+import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { createAuthClient } from 'better-auth/react';
+import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from '@/components/ui/card';
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+} from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
 
 const authClient = createAuthClient();
 
 export function LoginForm({
   className,
   ...props
-}: React.ComponentProps<"div">) {
+}: React.ComponentProps<'div'>) {
   const router = useRouter();
   const sp = useSearchParams();
-  const next = sp.get("next") || "/app";
+  const next = sp.get('next') || '/app';
 
-  const [email, setEmail] = React.useState("");
-  const [password, setPassword] = React.useState("");
+  const [email, setEmail] = React.useState('');
+  const [password, setPassword] = React.useState('');
   const [error, setError] = React.useState<string | null>(null);
   const [busy, setBusy] = React.useState(false);
 
@@ -46,20 +46,20 @@ export function LoginForm({
       password,
     });
     setBusy(false);
-    if (error) setError(error.message || "Login failed");
+    if (error) setError(error.message || 'Login failed');
     else router.replace(next);
   }
 
-  async function onOAuth(provider: "google") {
+  async function onOAuth(provider: 'google') {
     setBusy(true);
     setError(null);
     const { error } = await authClient.signIn.social({ provider });
-    if (error) setError(error.message || "Login failed");
+    if (error) setError(error.message || 'Login failed');
     setBusy(false);
   }
 
   return (
-    <div className={cn("flex flex-col gap-6", className)} {...props}>
+    <div className={cn('flex flex-col gap-6', className)} {...props}>
       <Card>
         <CardHeader>
           <CardTitle>Login to your account</CardTitle>
@@ -108,7 +108,7 @@ export function LoginForm({
                   variant="outline"
                   type="button"
                   disabled={busy}
-                  onClick={() => onOAuth("google")}
+                  onClick={() => onOAuth('google')}
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                     <path
@@ -119,7 +119,7 @@ export function LoginForm({
                   Login with Google
                 </Button>
                 <FieldDescription className="text-center">
-                  Don&apos;t have an account?{" "}
+                  Don&apos;t have an account?{' '}
                   <Link
                     href="/signup"
                     className="underline-offset-4 hover:underline"

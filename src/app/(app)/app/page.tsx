@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { SearchBar } from "./search/components/search-bar";
+import { SearchBar } from './search/components/search-bar';
 
 export default function Page() {
   return (

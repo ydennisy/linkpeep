@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import * as React from "react";
-import { useTheme } from "next-themes";
-import { Sun, Moon } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import * as React from 'react';
+import { useTheme } from 'next-themes';
+import { Sun, Moon } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 export function ThemeToggle() {
   const { theme, resolvedTheme, setTheme } = useTheme();
@@ -15,8 +15,8 @@ export function ThemeToggle() {
 
   const handleToggle = React.useCallback(() => {
     if (!mounted) return;
-    const current = theme === "system" ? resolvedTheme : theme;
-    setTheme(current === "dark" ? "light" : "dark");
+    const current = theme === 'system' ? resolvedTheme : theme;
+    setTheme(current === 'dark' ? 'light' : 'dark');
   }, [mounted, theme, resolvedTheme, setTheme]);
 
   if (!mounted) {

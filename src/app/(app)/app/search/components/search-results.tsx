@@ -1,18 +1,18 @@
-import Link from "next/link";
-import { headers } from "next/headers";
+import Link from 'next/link';
+import { headers } from 'next/headers';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { search } from "../search";
-import { auth } from "@/lib/auth";
+} from '@/components/ui/card';
+import { search } from '../search';
+import { auth } from '@/lib/auth';
 
 function formatDomain(url: string) {
   try {
-    return new URL(url).hostname.replace(/^www\./, "");
+    return new URL(url).hostname.replace(/^www\./, '');
   } catch {
     return url;
   }
@@ -22,7 +22,7 @@ function formatDate(d: string | undefined) {
   if (!d) return undefined;
   const date = new Date(d);
   if (Number.isNaN(date.getTime())) return d;
-  return new Intl.DateTimeFormat("en-GB", { dateStyle: "medium" }).format(date);
+  return new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium' }).format(date);
 }
 
 export async function SearchResults({ q }: { q: string }) {
@@ -33,7 +33,7 @@ export async function SearchResults({ q }: { q: string }) {
   if (!userId) {
     // you can throw redirect("/login") in the parent layout already;
     // here, just render nothing or a soft message if needed
-    console.error("No user ID!");
+    console.error('No user ID!');
     return null;
   }
 
@@ -43,7 +43,7 @@ export async function SearchResults({ q }: { q: string }) {
     return (
       <div className="max-w-2xl mx-auto py-10">
         <div className="text-sm text-muted-foreground">
-          No results for{" "}
+          No results for{' '}
           <span className="font-medium text-foreground">“{q}”</span>.
         </div>
       </div>

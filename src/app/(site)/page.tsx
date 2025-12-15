@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
 export default function Page() {
   return (
@@ -36,7 +36,7 @@ export default function Page() {
 
           <p>
             However sometimes you just want the search results without too much
-            LLM intelligence and yapping layered in. This is where{" "}
+            LLM intelligence and yapping layered in. This is where{' '}
             <code className="text-foreground">aisearch</code> comes in - we use
             AI to generate quality queries and fetch results, but show you the
             results themselves and how each one helps you answer your query.

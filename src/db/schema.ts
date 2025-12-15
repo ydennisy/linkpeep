@@ -1,7 +1,7 @@
-import { sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
-export const queriesTable = sqliteTable("queries", {
+export const queriesTable = sqliteTable('queries', {
   id: text().primaryKey(),
-  userId: text("user_id").notNull(),
+  userId: text('user_id').notNull(),
   query: text().notNull(),
 });

@@ -1,8 +1,8 @@
-import { Suspense } from "react";
-import { redirect } from "next/navigation";
-import { SearchBar } from "./components/search-bar";
-import { SearchResults } from "./components/search-results";
-import { SearchLoading } from "./components/search-loading";
+import { Suspense } from 'react';
+import { redirect } from 'next/navigation';
+import { SearchBar } from './components/search-bar';
+import { SearchResults } from './components/search-results';
+import { SearchLoading } from './components/search-loading';
 
 export default async function Page({
   searchParams,
@@ -12,7 +12,7 @@ export default async function Page({
   const { q } = await searchParams;
   const query = Array.isArray(q) ? q[0] : q;
   if (!query) {
-    return redirect("/");
+    return redirect('/');
   }
 
   return (

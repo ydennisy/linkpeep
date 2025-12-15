@@ -1,7 +1,7 @@
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { auth } from "@/lib/auth";
+import { headers } from 'next/headers';
+import { redirect } from 'next/navigation';
+import { ThemeToggle } from '@/components/theme-toggle';
+import { auth } from '@/lib/auth';
 
 export default async function AppLayout({
   children,
@@ -10,7 +10,7 @@ export default async function AppLayout({
 }>) {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) {
-    redirect("/login");
+    redirect('/login');
   }
   return (
     <>

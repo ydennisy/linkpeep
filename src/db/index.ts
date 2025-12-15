@@ -1,8 +1,8 @@
-import { createClient } from "@libsql/client";
-import { drizzle } from "drizzle-orm/libsql";
-import { config } from "@/config";
-import * as schema from "./schema";
-import * as authSchema from "./auth-schema";
+import { createClient } from '@libsql/client';
+import { drizzle } from 'drizzle-orm/libsql';
+import { config } from '@/config';
+import * as schema from './schema';
+import * as authSchema from './auth-schema';
 
 const dbCredentials =
   config.tursoAuthToken && config.tursoAuthToken.length > 0
