@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'aisearch',
+  title: 'linkpeep',
   description: 'Search powered by AI, without the chat.',
   icons: {
     icon: '/logo.svg',

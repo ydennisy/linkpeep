@@ -3,7 +3,7 @@ import { getCachedSession } from '@/lib/session';
 import { redirect } from 'next/navigation';
 
 export const metadata = {
-  title: 'aisearch · Login',
+  title: 'linkpeep · Login',
   robots: { index: false, follow: false },
 };
 

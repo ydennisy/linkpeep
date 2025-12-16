@@ -4,9 +4,12 @@ import * as schema from '@/db/schema';
 import { eq, sql } from 'drizzle-orm';
 import { LogoutButton } from './logout-button';
 import { DeleteAccountButton } from './delete-account-button';
+import { isAdminEmail } from '@/lib/admin';
+import { Badge } from '@/components/ui/badge';
 
 export default async function Page() {
   const session = await getCachedSession();
+  const isAdmin = isAdminEmail(session?.user.email);
 
   const [{ count }] = await db
     .select({ count: sql<number>`count(*)` })
@@ -15,7 +18,14 @@ export default async function Page() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
-      <h1 className="text-2xl font-semibold mb-8">Settings</h1>
+      <div className="flex items-center gap-3 mb-8">
+        <h1 className="text-2xl font-semibold">Settings</h1>
+        {isAdmin && (
+          <Badge variant="secondary" className="text-xs">
+            Admin
+          </Badge>
+        )}
+      </div>
 
       <div className="space-y-6">
         {/* Account Section */}

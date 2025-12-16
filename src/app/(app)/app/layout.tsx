@@ -21,7 +21,7 @@ export default async function AppLayout({
         >
           <Link href="/app/search" className="flex items-center gap-2">
             <Logo width={32} height={32} className="h-8 w-8" />
-            <span className="text-lg font-semibold">aisearch</span>
+            <span className="text-lg font-semibold">linkpeep</span>
           </Link>
           <div className="flex items-center gap-2">
             {session && (

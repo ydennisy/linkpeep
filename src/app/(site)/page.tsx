@@ -6,7 +6,7 @@ export default function Page() {
     <div className="min-h-screen flex items-center justify-center">
       <div className="w-full max-w-2xl space-y-8">
         <div className="space-y-4">
-          <h1 className="text-4xl font-bold tracking-tight">aisearch</h1>
+          <h1 className="text-4xl font-bold tracking-tight">linkpeep</h1>
           <p className="text-xl text-muted-foreground">
             An AI powered search app, without the chat.
           </p>
@@ -37,7 +37,7 @@ export default function Page() {
           <p>
             However sometimes you just want the search results without too much
             LLM intelligence and yapping layered in. This is where{' '}
-            <code className="text-foreground">aisearch</code> comes in - we use
+            <code className="text-foreground">linkpeep</code> comes in - we use
             AI to generate quality queries and fetch results, but show you the
             results themselves and how each one helps you answer your query.
           </p>

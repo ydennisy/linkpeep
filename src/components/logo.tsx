@@ -22,7 +22,7 @@ export function Logo({ width = 32, height = 32, className }: LogoProps) {
     return (
       <Image
         src="/logo.svg"
-        alt="aisearch"
+        alt="linkpeep"
         width={width}
         height={height}
         className={className}

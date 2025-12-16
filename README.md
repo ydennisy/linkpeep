@@ -1,4 +1,4 @@
-# `aisearch`
+# `linkpeep`
 
 An AI powered search app, without the chat.
 
@@ -14,6 +14,6 @@ So in short:
 - the results are summarised and made relevant based on the user intent
 
 However sometimes I just want the search results without too much LLM
-inteliggence and yapping layered in, this is where `aisearch` comes in, we use
+inteliggence and yapping layered in, this is where `linkpeep` comes in, we use
 AI to generate quality queries, and fetch results but show you the results
 themselves and how each one helps you answer your query.

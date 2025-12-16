@@ -1,7 +1,7 @@
 import { SignupForm } from './signup-form';
 
 export const metadata = {
-  title: 'aisearch · Sign up',
+  title: 'linkpeep · Sign up',
   robots: { index: false, follow: false },
 };
 

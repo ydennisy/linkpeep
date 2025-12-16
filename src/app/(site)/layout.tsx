@@ -17,7 +17,7 @@ export default function SiteLayout({
         >
           <Link href="/" className="flex items-center gap-2">
             <Logo width={32} height={32} className="h-8 w-8" />
-            <span className="text-lg font-semibold">aisearch</span>
+            <span className="text-lg font-semibold">linkpeep</span>
           </Link>
           <ThemeToggle />
         </Container>
