@@ -15,9 +15,17 @@ export default async function Page() {
   return (
     <div className="min-h-screen p-6">
       <div className="w-full max-w-2xl mx-auto space-y-6">
-        <header className="space-y-2">
-          <h1 className="text-2xl font-bold tracking-tight">Example Queries</h1>
-          <p className="text-sm text-muted-foreground">
+        <header className="space-y-4">
+          <div className="">
+            <Link
+              href="/"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              ← Back to home
+            </Link>
+          </div>
+          {/* <h1 className="text-2xl font-bold tracking-tight">Example Queries</h1> */}
+          <p className="text-sm">
             Explore example search queries and see how AI-powered search works.
           </p>
         </header>
@@ -44,15 +52,6 @@ export default async function Page() {
             ))}
           </div>
         )}
-
-        <div className="pt-4">
-          <Link
-            href="/"
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            ← Back to Home
-          </Link>
-        </div>
       </div>
     </div>
   );
