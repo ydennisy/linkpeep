@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { redirect } from 'next/navigation';
+import { Container } from '@/components/container';
 import { SearchBar } from './components/search-bar';
 import { SearchResults } from './components/search-results';
 import { SearchLoading } from './components/search-loading';
@@ -16,10 +17,10 @@ export default async function Page({
   }
 
   return (
-    <div className="p-6 space-y-4">
-      <div className="w-full max-w-2xl md:mx-w-[66vw] mx-auto">
+    <div className="space-y-4">
+      <Container size="md" className="py-6">
         <SearchBar initialQuery={query} />
-      </div>
+      </Container>
 
       <Suspense key={query} fallback={<SearchLoading />}>
         <SearchResults q={query} />

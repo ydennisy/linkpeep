@@ -1,4 +1,5 @@
 import { ThemeToggle } from '@/components/theme-toggle';
+import { Container } from '@/components/container';
 
 export default function SiteLayout({
   children,
@@ -7,8 +8,13 @@ export default function SiteLayout({
 }>) {
   return (
     <>
-      <header className="bg-background sticky top-0 flex h-16 shrink-0 items-center gap-2 border-b px-4 justify-end">
-        <ThemeToggle />
+      <header className="bg-background sticky top-0 border-b">
+        <Container
+          size="xl"
+          className="flex h-16 shrink-0 items-center justify-end gap-2"
+        >
+          <ThemeToggle />
+        </Container>
       </header>
       {children}
     </>

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { db, schema } from '@/db';
 import { desc } from 'drizzle-orm';
 import { ChevronRight } from 'lucide-react';
+import { Container } from '@/components/container';
 
 export const dynamic = 'force-static';
 export const revalidate = 3600; // optional: ISR
@@ -13,8 +14,8 @@ export default async function Page() {
     .orderBy(desc(schema.exampleQueries.id));
 
   return (
-    <div className="min-h-screen p-6">
-      <div className="w-full max-w-2xl mx-auto space-y-6">
+    <div className="min-h-screen">
+      <Container size="md" className="space-y-6 py-6">
         <header className="space-y-4">
           <div className="">
             <Link
@@ -52,7 +53,7 @@ export default async function Page() {
             ))}
           </div>
         )}
-      </div>
+      </Container>
     </div>
   );
 }

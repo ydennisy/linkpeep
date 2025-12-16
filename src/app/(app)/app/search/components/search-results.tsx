@@ -1,6 +1,7 @@
 import { headers } from 'next/headers';
 import { search } from '../search';
 import { auth } from '@/lib/auth';
+import { Container } from '@/components/container';
 import { SearchResultList } from '@/components/search-result-list';
 
 export async function SearchResults({ q }: { q: string }) {
@@ -19,16 +20,18 @@ export async function SearchResults({ q }: { q: string }) {
 
   if (!results.length) {
     return (
-      <div className="max-w-2xl mx-auto py-10">
+      <Container size="md" className="py-10">
         <div className="text-sm text-muted-foreground">
           No results for{' '}
           <span className="font-medium text-foreground">“{q}”</span>.
         </div>
-      </div>
+      </Container>
     );
   }
 
   return (
-    <SearchResultList results={results} />
+    <Container size="md" className="py-4">
+      <SearchResultList results={results} className="max-w-none" />
+    </Container>
   );
 }

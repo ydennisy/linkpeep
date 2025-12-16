@@ -1,3 +1,4 @@
+import { Container } from '@/components/container';
 import { LoginForm } from './login-form';
 
 export const metadata = {
@@ -7,10 +8,10 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
-      <div className="w-full max-w-sm">
+    <div className="flex min-h-svh w-full items-center justify-center">
+      <Container size="sm">
         <LoginForm />
-      </div>
+      </Container>
     </div>
   );
 }
