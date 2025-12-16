@@ -18,7 +18,9 @@ export default async function AppLayout({
           <ThemeToggle />
         </Container>
       </header>
-      {children}
+      <Container size="lg" className="py-6">
+        {children}
+      </Container>
     </>
   );
 }

@@ -1,11 +1,10 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Container } from '@/components/container';
 
 export default function Page() {
   return (
     <div className="min-h-screen flex items-center justify-center">
-      <Container size="md" className="space-y-8">
+      <div className="w-full max-w-2xl space-y-8">
         <div className="space-y-4">
           <h1 className="text-4xl font-bold tracking-tight">aisearch</h1>
           <p className="text-xl text-muted-foreground">
@@ -52,7 +51,7 @@ export default function Page() {
             <Link href="/examples">See Examples</Link>
           </Button>
         </div>
-      </Container>
+      </div>
     </div>
   );
 }

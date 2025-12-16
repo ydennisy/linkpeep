@@ -1,7 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import { Container } from '@/components/container';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -87,7 +86,7 @@ export default function Page() {
   const results = searchState.results as AdminSearchResult[];
 
   return (
-    <Container size="lg" className="space-y-8 py-6">
+    <div className="space-y-8">
       <div className="space-y-2">
         <h1 className="text-2xl font-semibold">Admin search</h1>
         <p className="text-sm text-muted-foreground">
@@ -177,6 +176,6 @@ export default function Page() {
       {results.length > 0 && (
         <SearchResultList results={results} className="w-full max-w-none" />
       )}
-    </Container>
+    </div>
   );
 }

@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { eq } from 'drizzle-orm';
 import { db, schema } from '@/db';
-import { Container } from '@/components/container';
 import { SearchResultList } from '@/components/search-result-list';
 
 export const dynamic = 'force-static'; // can be static-ish if you want, but DB read is fine too.
@@ -33,24 +32,22 @@ export default async function Page({
   }));
 
   return (
-    <main className="py-10">
-      <Container size="lg" className="space-y-6">
-        <header className="space-y-2">
-          <div>
-            <Link
-              href="/examples"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              ← Back to examples
-            </Link>
-          </div>
-          <div className="font-mono text-xl">{example.query}</div>
-        </header>
+    <main className="space-y-6">
+      <header className="space-y-2">
+        <div>
+          <Link
+            href="/examples"
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+          >
+            ← Back to examples
+          </Link>
+        </div>
+        <div className="font-mono text-xl">{example.query}</div>
+      </header>
 
-        <section className="space-y-3">
-          <SearchResultList results={displayResults} className="max-w-none" />
-        </section>
-      </Container>
+      <section className="space-y-3">
+        <SearchResultList results={displayResults} className="max-w-none" />
+      </section>
     </main>
   );
 }
