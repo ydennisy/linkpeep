@@ -4,8 +4,10 @@ import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Alert, AlertDescription } from '@/components/ui/alert';
 import { SearchResultList } from '@/components/search-result-list';
 import { generateSlug } from '@/lib/slug';
+import { CheckCircle2, XCircle } from 'lucide-react';
 import {
   runAdminSearch,
   saveExampleQuery,
@@ -19,7 +21,6 @@ const initialSearchState: AdminSearchState = { query: '', results: [] };
 export default function Page() {
   const [query, setQuery] = React.useState('');
   const [slug, setSlug] = React.useState('');
-  const [slugEdited, setSlugEdited] = React.useState(false);
   const [saveStatus, setSaveStatus] = React.useState<SaveExamplesResponse>();
   const [searchState, runSearchAction, isSearching] = React.useActionState(
     runAdminSearch,
@@ -28,28 +29,12 @@ export default function Page() {
   const [isSaving, startSaving] = React.useTransition();
 
   React.useEffect(() => {
-    if (!slugEdited) {
-      setSlug(generateSlug(query));
-    }
-  }, [query, slugEdited]);
-
-  React.useEffect(() => {
-    if (searchState.query) {
-      setQuery(searchState.query);
-      if (!slugEdited) {
-        setSlug(generateSlug(searchState.query));
-      }
-    }
-  }, [searchState.query, slugEdited]);
+    setSlug(generateSlug(query));
+  }, [query]);
 
   React.useEffect(() => {
     setSaveStatus(undefined);
   }, [searchState.results.length]);
-
-  const handleSlugChange = (value: string) => {
-    setSlugEdited(true);
-    setSlug(generateSlug(value));
-  };
 
   const handleSave = () => {
     const trimmedQuery = searchState.query.trim();
@@ -86,63 +71,51 @@ export default function Page() {
   const results = searchState.results as AdminSearchResult[];
 
   return (
-    <div className="space-y-8">
-      <div className="space-y-2">
-        <h1 className="text-2xl font-semibold">Admin search</h1>
-        <p className="text-sm text-muted-foreground">
-          Run a search, preview the answers, and snapshot them into the example
-          tables.
-        </p>
-      </div>
+    <div className="space-y-6">
+      <p className="text-sm text-muted-foreground">
+        Run a search query, preview the results, and save them as example queries for the marketing website.
+      </p>
 
-      <form action={runSearchAction} className="space-y-3">
+      <form action={runSearchAction} className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="query">Search query</Label>
-          <div className="flex flex-col gap-3 md:flex-row">
+          <Label htmlFor="query" className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            Search Query
+          </Label>
+          <div className="flex gap-2">
             <Input
               id="query"
               name="query"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="What should we search for?"
+              placeholder="Enter search query..."
+              className="font-mono"
               required
             />
-            <Button type="submit" className="md:w-40" disabled={isSearching}>
-              {isSearching ? 'Searching…' : 'Run search'}
+            <Button type="submit" disabled={isSearching}>
+              {isSearching ? 'Searching…' : 'Search'}
             </Button>
           </div>
           {searchState.error && (
             <p className="text-sm text-destructive">{searchState.error}</p>
           )}
         </div>
-      </form>
 
-      <div className="space-y-2">
-        <Label htmlFor="slug">Slug</Label>
-        <div className="flex flex-col gap-3 md:flex-row">
+        <div className="space-y-2">
+          <Label htmlFor="slug" className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            URL Slug
+          </Label>
           <Input
             id="slug"
             value={slug}
-            onChange={(e) => handleSlugChange(e.target.value)}
-            placeholder="auto-generated"
+            onChange={(e) => setSlug(e.target.value)}
+            placeholder="auto-generated-from-query"
+            className="font-mono"
           />
-          <Button
-            type="button"
-            variant="secondary"
-            className="md:w-40"
-            onClick={() => {
-              setSlugEdited(false);
-              setSlug(generateSlug(query));
-            }}
-          >
-            Reset slug
-          </Button>
+          <p className="text-xs text-muted-foreground">
+            Auto-generated from query. Edit to customize URL path.
+          </p>
         </div>
-        <p className="text-xs text-muted-foreground">
-          Automatically generated from the query (lowercase, dashes, no
-          punctuation) — edit if you need to.
-        </p>
-      </div>
+      </form>
 
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div className="text-sm text-muted-foreground">
@@ -167,10 +140,18 @@ export default function Page() {
       </div>
 
       {saveStatus?.error && (
-        <p className="text-sm text-destructive">{saveStatus.error}</p>
+        <Alert variant="destructive">
+          <XCircle />
+          <AlertDescription>{saveStatus.error}</AlertDescription>
+        </Alert>
       )}
       {saveStatus?.success && (
-        <p className="text-sm text-green-600">{saveStatus.success}</p>
+        <Alert>
+          <CheckCircle2 className="text-green-600" />
+          <AlertDescription className="text-green-600">
+            {saveStatus.success}
+          </AlertDescription>
+        </Alert>
       )}
 
       {results.length > 0 && (
