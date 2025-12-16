@@ -62,18 +62,22 @@ const cachedExaSearch = unstable_cache(exaSearch, ['exa-search'], {
 
 // Cache LLM answers for 6 hours; key off query + document identity + text.
 const cachedAnswer = unstable_cache(
-  async (query: string, resultId: string, title: string, text: string) => {
+  async (query: string, title: string, text: string) => {
     return getAnswer(query, { title, text });
   },
   ['answer'],
   { revalidate: 60 * 60 * 6, tags: ['answer'] }
 );
 
-export async function search(query: string, opts: { userId: string }) {
-  const id = randomUUID();
-  await db
-    .insert(schema.queriesTable)
-    .values({ id, query, userId: opts.userId });
+export async function search(query: string, opts: { userId: string | null }) {
+  // TODO: fix this API, we use this in a script which is why we allow a `null` user
+  if (opts.userId) {
+    const id = randomUUID();
+    await db
+      .insert(schema.queriesTable)
+      .values({ id, createdAt: new Date(), query, userId: opts.userId });
+  }
+
   const exaResults = await cachedExaSearch(query);
 
   const results = await Promise.all(
@@ -82,7 +86,6 @@ export async function search(query: string, opts: { userId: string }) {
       const normalizedTitle = title ?? 'Untitled';
       const { answer, relevant } = await cachedAnswer(
         query,
-        id ?? normalizedTitle,
         normalizedTitle,
         text
       );
