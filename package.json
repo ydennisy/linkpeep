@@ -12,7 +12,8 @@
     "db:migrate": "dotenvx run -f .env.local -- drizzle-kit migrate",
     "db:studio": "dotenvx run -f .env.local -- drizzle-kit studio",
     "auth:generate": "dotenvx run -f .env.local -- npx @better-auth/cli generate",
-    "auth:migrate": "dotenvx run -f .env.local -- npx @better-auth/cli migrate"
+    "auth:migrate": "dotenvx run -f .env.local -- npx @better-auth/cli migrate",
+    "scripts:generate-example-query-results": "dotenvx run -f .env.local -- tsx scripts/generate-example-query-results.ts"
   },
   "dependencies": {
     "@google/genai": "^1.33.0",
@@ -20,7 +21,7 @@
     "@radix-ui/react-label": "^2.1.8",
     "@radix-ui/react-separator": "^1.1.8",
     "@radix-ui/react-slot": "^1.2.4",
-    "better-auth": "^1.4.6",
+    "better-auth": "^1.4.7",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.1",
@@ -29,13 +30,13 @@
     "markdown-it": "^14.1.0",
     "next": "16.0.10",
     "next-themes": "^0.4.6",
-    "react": "19.2.1",
-    "react-dom": "19.2.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
     "tailwind-merge": "^3.4.0",
-    "zod": "^4.1.13"
+    "zod": "^4.2.1"
   },
   "devDependencies": {
-    "@dotenvx/dotenvx": "^1.51.1",
+    "@dotenvx/dotenvx": "^1.51.2",
     "@tailwindcss/postcss": "^4",
     "@types/markdown-it": "^14.1.2",
     "@types/node": "^20",
