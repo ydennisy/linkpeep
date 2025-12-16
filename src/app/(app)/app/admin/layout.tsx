@@ -1,10 +1,6 @@
 import { redirect } from 'next/navigation';
 import { requireSession } from '@/lib/session';
-
-const adminEmails = (process.env.ADMIN_EMAILS ?? '')
-  .split(',')
-  .map((e) => e.trim().toLowerCase())
-  .filter(Boolean);
+import { isAdminEmail } from '@/lib/admin';
 
 export default async function AdminLayout({
   children,
@@ -13,8 +9,8 @@ export default async function AdminLayout({
 }) {
   const session = await requireSession();
 
-  const email = session.user?.email?.toLowerCase();
-  const isAdmin = email && adminEmails.includes(email);
+  const email = session.user?.email;
+  const isAdmin = isAdminEmail(email);
   if (!isAdmin) redirect('/app');
 
   return children;

@@ -45,10 +45,10 @@ export default function Page() {
 
         <div className="flex gap-4 pt-4">
           <Button asChild size="lg">
-            <Link href="/signup">Get Started</Link>
+            <Link href="/login">Login</Link>
           </Button>
           <Button asChild variant="outline" size="lg">
-            <Link href="/login">Login</Link>
+            <Link href="/examples">See Examples</Link>
           </Button>
         </div>
       </div>
