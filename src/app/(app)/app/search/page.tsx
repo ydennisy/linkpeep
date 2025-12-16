@@ -18,7 +18,7 @@ export default async function Page({
 
   return (
     <div className="space-y-4">
-      <Container size="md" className="py-6">
+      <Container size="md" className="pt-4">
         <SearchBar initialQuery={query} />
       </Container>
 

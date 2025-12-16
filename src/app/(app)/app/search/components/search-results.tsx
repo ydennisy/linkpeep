@@ -20,7 +20,7 @@ export async function SearchResults({ q }: { q: string }) {
 
   if (!results.length) {
     return (
-      <Container size="md" className="py-10">
+      <Container size="md" className="py-4">
         <div className="text-sm text-muted-foreground">
           No results for{' '}
           <span className="font-medium text-foreground">“{q}”</span>.
