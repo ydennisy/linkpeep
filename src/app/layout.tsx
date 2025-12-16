@@ -16,6 +16,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: 'aisearch',
   description: 'Search powered by AI, without the chat.',
+  icons: {
+    icon: '/logo.svg',
+  },
 };
 
 export default function RootLayout({

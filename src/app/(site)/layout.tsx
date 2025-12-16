@@ -1,5 +1,7 @@
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Container } from '@/components/container';
+import { Logo } from '@/components/logo';
+import Link from 'next/link';
 
 export default function SiteLayout({
   children,
@@ -11,8 +13,12 @@ export default function SiteLayout({
       <header className="bg-background sticky top-0 border-b">
         <Container
           size="xl"
-          className="flex h-16 shrink-0 items-center justify-end gap-2"
+          className="flex h-16 shrink-0 items-center justify-between gap-2"
         >
+          <Link href="/" className="flex items-center gap-2">
+            <Logo width={32} height={32} className="h-8 w-8" />
+            <span className="text-lg font-semibold">aisearch</span>
+          </Link>
           <ThemeToggle />
         </Container>
       </header>
