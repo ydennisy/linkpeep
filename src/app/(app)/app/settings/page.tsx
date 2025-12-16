@@ -2,6 +2,7 @@ import { getCachedSession } from '@/lib/session';
 import { db } from '@/db';
 import * as schema from '@/db/schema';
 import { eq, sql } from 'drizzle-orm';
+import { LogoutButton } from './logout-button';
 
 export default async function Page() {
   const session = await getCachedSession();
@@ -55,9 +56,7 @@ export default async function Page() {
             Actions
           </h2>
           <div className="space-y-2">
-            <button className="w-full text-left px-4 py-2.5 border rounded-lg hover:bg-accent transition-colors text-sm">
-              Logout
-            </button>
+            <LogoutButton />
             <button className="w-full text-left px-4 py-2.5 border border-destructive/50 rounded-lg hover:bg-destructive/10 transition-colors text-sm text-destructive">
               Delete account
             </button>
