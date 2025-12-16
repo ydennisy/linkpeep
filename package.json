@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "ai:packagerepo": "pnpx repomix --ignore 'src/app/globals.css,src/components/ui/**/*'",
     "db:generate": "dotenvx run -f .env.local -- drizzle-kit generate",
     "db:push": "rm dev.db && dotenvx run -f .env.local -- drizzle-kit push",
     "db:migrate": "dotenvx run -f .env.local -- drizzle-kit migrate",
