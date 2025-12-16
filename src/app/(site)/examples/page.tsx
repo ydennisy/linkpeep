@@ -23,9 +23,13 @@ export default async function Page() {
             ← Back to home
           </Link>
         </div>
-        {/* <h1 className="text-2xl font-bold tracking-tight">Example Queries</h1> */}
         <p className="text-sm">
-          Explore example search queries and see how AI-powered search works.
+          Explore the example search queries to see the style of results
+          returned by the application, and please{' '}
+          <Link href="/sign-up" className="underline hover:text-foreground/80">
+            sign up
+          </Link>{' '}
+          to run your own searches.
         </p>
       </header>
 
