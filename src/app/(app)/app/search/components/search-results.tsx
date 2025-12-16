@@ -80,7 +80,7 @@ export async function SearchResults({ q }: { q: string }) {
                     {r.url}
                   </div>
                   <div
-                    className="text-xs"
+                    className="text-xs search-answer"
                     dangerouslySetInnerHTML={{ __html: r.answer }}
                   ></div>
                 </CardContent>

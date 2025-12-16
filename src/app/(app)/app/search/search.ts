@@ -10,7 +10,7 @@ import { db, schema } from '@/db';
 
 const exa = new Exa(config.exaApiKey);
 const ai = new GoogleGenAI({ apiKey: config.geminiApiKey });
-const md = markdownit();
+const md = markdownit({ breaks: true });
 
 const answerSchema = z.object({
   answer: z.string().describe('How the webpage answers the query.'),
@@ -23,11 +23,14 @@ async function getAnswer(
   query: string,
   result: { title: string; text: string }
 ) {
-  const prompt =
-    `Given the following query: ${query}` +
-    `And this webpage title: ${result.title}` +
-    `and webpage content: ${result.text}` +
-    'Answer the query using ONLY the content if possible to do so.';
+  const prompt = [
+    `Given the following query: ${query}`,
+    `Webpage title: ${result.title}`,
+    `Webpage content: ${result.text}`,
+    'Answer the query using ONLY the content if possible to do so.',
+    'The "answer" field must be Markdown with clear paragraphs, blank lines between sections, and proper lists when outlining steps.',
+    'Use fenced code blocks (e.g. ```yaml```) for multi-line snippets. Do not collapse everything into a single paragraph.',
+  ].join('\n');
 
   const response = await ai.models.generateContent({
     model: 'gemini-2.5-flash',
