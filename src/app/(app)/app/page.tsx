@@ -5,9 +5,17 @@ import { SearchBar } from './search/components/search-bar';
 
 export default function Page() {
   return (
-    <div className="min-h-screen grid place-items-center">
-      <Container size="md">
-        <SearchBar initialQuery="" size="large" />
+    <div
+      className="grid place-items-center"
+      style={{ minHeight: 'calc(100vh - 4rem)' }}
+    >
+      <Container size="md" padding="none">
+        <div className="space-y-3">
+          <SearchBar initialQuery="" size="large" />
+          <p className="text-center text-sm text-muted-foreground">
+            Type whatever you want and hit enter
+          </p>
+        </div>
       </Container>
     </div>
   );
