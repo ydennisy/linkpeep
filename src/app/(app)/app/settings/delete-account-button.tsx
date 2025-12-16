@@ -77,13 +77,19 @@ export function DeleteAccountButton() {
               ) : null}
             </div>
             <div className="flex items-center justify-end gap-2 border-t bg-muted/50 px-5 py-3">
-              <Button variant="outline" onClick={close} disabled={busy}>
+              <Button
+                variant="outline"
+                onClick={close}
+                disabled={busy}
+                className="cursor-pointer disabled:cursor-not-allowed"
+              >
                 Cancel
               </Button>
               <Button
                 variant="destructive"
                 onClick={confirmDelete}
                 disabled={busy}
+                className="cursor-pointer hover:bg-destructive/80 dark:hover:bg-destructive/70 disabled:cursor-not-allowed"
               >
                 {busy ? 'Deleting...' : 'Yes, delete'}
               </Button>
