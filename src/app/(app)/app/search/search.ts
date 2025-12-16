@@ -4,11 +4,13 @@ import * as z from 'zod';
 import Exa from 'exa-js';
 import { GoogleGenAI } from '@google/genai';
 import { unstable_cache } from 'next/cache';
+import markdownit from 'markdown-it';
 import { config } from '@/config';
 import { db, schema } from '@/db';
 
 const exa = new Exa(config.exaApiKey);
 const ai = new GoogleGenAI({ apiKey: config.geminiApiKey });
+const md = markdownit();
 
 const answerSchema = z.object({
   answer: z.string().describe('How the webpage answers the query.'),
@@ -88,7 +90,7 @@ export async function search(query: string, opts: { userId: string }) {
         text,
         url,
         publishedDate,
-        answer,
+        answer: md.render(answer),
         relevant,
       };
     })

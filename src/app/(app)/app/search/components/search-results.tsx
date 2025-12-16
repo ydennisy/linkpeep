@@ -79,7 +79,10 @@ export async function SearchResults({ q }: { q: string }) {
                   <div className="text-xs text-muted-foreground truncate">
                     {r.url}
                   </div>
-                  <div className="text-xs">{r.answer}</div>
+                  <div
+                    className="text-xs"
+                    dangerouslySetInnerHTML={{ __html: r.answer }}
+                  ></div>
                 </CardContent>
               </Link>
             </Card>
