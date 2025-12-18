@@ -1,7 +1,8 @@
+import Link from 'next/link';
+import { eq, sql } from 'drizzle-orm';
 import { getCachedSession } from '@/lib/session';
 import { db } from '@/db';
 import * as schema from '@/db/schema';
-import { eq, sql } from 'drizzle-orm';
 import { LogoutButton } from './logout-button';
 import { DeleteAccountButton } from './delete-account-button';
 import { isAdminEmail } from '@/lib/admin';
@@ -18,19 +19,21 @@ export default async function Page() {
     .from(schema.queriesTable)
     .where(eq(schema.queriesTable.userId, session!.user.id));
 
-  const usagePercent = Math.min(
-    (count / MAX_SEARCHES_PER_USER) * 100,
-    100
-  );
+  const usagePercent = Math.min((count / MAX_SEARCHES_PER_USER) * 100, 100);
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
       <div className="flex items-center gap-3 mb-8">
         <h1 className="text-2xl font-semibold">Settings</h1>
         {isAdmin && (
-          <Badge variant="secondary" className="text-xs">
-            Admin
-          </Badge>
+          <Link href="/app/admin">
+            <Badge
+              variant="secondary"
+              className="text-xs cursor-pointer hover:bg-secondary/80 transition-colors"
+            >
+              Admin
+            </Badge>
+          </Link>
         )}
       </div>
 
