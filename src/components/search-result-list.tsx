@@ -38,7 +38,10 @@ type SearchResultListProps = {
   className?: string;
 };
 
-export function SearchResultList({ results, className }: SearchResultListProps) {
+export function SearchResultList({
+  results,
+  className,
+}: SearchResultListProps) {
   if (!results.length) return null;
 
   return (
@@ -57,8 +60,8 @@ export function SearchResultList({ results, className }: SearchResultListProps) 
                   <CardTitle className="text-base leading-snug line-clamp-2">
                     {r.title}
                   </CardTitle>
-                  <CardDescription className="flex items-center gap-2">
-                    <span className="font-medium">{formatDomain(r.url)}</span>
+                  <CardDescription className="flex items-center gap-2 flex-wrap">
+                    <span className="font-medium break-all">{formatDomain(r.url)}</span>
                     {r.publishedDate && (
                       <>
                         <span className="text-muted-foreground/60">•</span>
@@ -71,11 +74,11 @@ export function SearchResultList({ results, className }: SearchResultListProps) 
                 </CardHeader>
 
                 <CardContent className="pt-0 space-y-4">
-                  <div className="text-xs text-muted-foreground truncate">
+                  <div className="text-xs text-muted-foreground break-all">
                     {r.url}
                   </div>
                   <div
-                    className="text-xs search-answer"
+                    className="text-xs search-answer break-words"
                     dangerouslySetInnerHTML={{ __html: r.answer }}
                   ></div>
                 </CardContent>
