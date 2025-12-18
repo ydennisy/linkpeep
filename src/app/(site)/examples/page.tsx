@@ -26,7 +26,7 @@ export default async function Page() {
         <p className="text-sm">
           Explore the example search queries to see the style of results
           returned by the application, and please{' '}
-          <Link href="/sign-up" className="underline hover:text-foreground/80">
+          <Link href="/signup" className="underline hover:text-foreground/80">
             sign up
           </Link>{' '}
           to run your own searches.

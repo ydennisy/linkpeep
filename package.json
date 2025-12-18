@@ -1,20 +1,20 @@
 {
   "name": "linkpeep",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "ai:packagerepo": "pnpx repomix --ignore 'src/app/globals.css,src/components/ui/**/*'",
+    "repomix": "pnpx repomix --ignore 'src/app/globals.css,src/components/ui/**/*'",
     "db:generate": "dotenvx run -f .env.local -- drizzle-kit generate",
     "db:push": "rm dev.db && dotenvx run -f .env.local -- drizzle-kit push",
     "db:migrate": "dotenvx run -f .env.local -- drizzle-kit migrate",
+    "db:migrate:remote": "./scripts/migrate-remote.sh",
     "db:studio": "dotenvx run -f .env.local -- drizzle-kit studio",
     "auth:generate": "dotenvx run -f .env.local -- npx @better-auth/cli generate",
-    "auth:migrate": "dotenvx run -f .env.local -- npx @better-auth/cli migrate",
-    "scripts:generate-example-query-results": "dotenvx run -f .env.local -- tsx scripts/generate-example-query-results.ts"
+    "auth:migrate": "dotenvx run -f .env.local -- npx @better-auth/cli migrate"
   },
   "dependencies": {
     "@google/genai": "^1.33.0",

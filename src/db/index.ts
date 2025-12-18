@@ -5,9 +5,9 @@ import * as schema from './schema';
 import * as authSchema from './auth-schema';
 
 const dbCredentials =
-  config.tursoAuthToken && config.tursoAuthToken.length > 0
-    ? { url: config.tursoDatabaseUrl, authToken: config.tursoAuthToken }
-    : { url: config.tursoDatabaseUrl };
+  config.nodeEnv === 'production'
+    ? { url: config.databaseUrl, authToken: config.databaseAuthToken }
+    : { url: config.databaseUrl };
 
 const client = createClient(dbCredentials);
 const db = drizzle({ client, schema: { ...schema, ...authSchema } });

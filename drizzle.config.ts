@@ -1,18 +1,14 @@
-import { defineConfig } from "drizzle-kit";
-import { config } from "@/config";
+import { defineConfig } from 'drizzle-kit';
+import { config } from '@/config';
 
-const env = process.env.NODE_ENV;
-const isLocal = env === "development";
-const dbCredentials = isLocal
-  ? { url: config.tursoDatabaseUrl }
-  : {
-      url: config.tursoDatabaseUrl,
-      authToken: config.tursoAuthToken,
-    };
+const dbCredentials =
+  config.nodeEnv === 'production'
+    ? { url: config.databaseUrl, authToken: config.databaseAuthToken }
+    : { url: config.databaseUrl };
 
 export default defineConfig({
-  out: "./migrations",
-  schema: ["./src/db/schema.ts", "./src/db/auth-schema.ts"],
-  dialect: "turso",
+  out: './migrations',
+  schema: ['./src/db/schema.ts', './src/db/auth-schema.ts'],
+  dialect: 'turso',
   dbCredentials,
 });
