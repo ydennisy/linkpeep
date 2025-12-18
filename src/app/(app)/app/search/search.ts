@@ -52,7 +52,7 @@ async function getAnswer(
 }
 
 async function exaSearch(query: string) {
-  const result = await exa.search(query, { numResults: 5 });
+  const result = await exa.search(query, { numResults: 10 });
   return result;
 }
 
