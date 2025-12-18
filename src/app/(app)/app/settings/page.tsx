@@ -6,6 +6,8 @@ import { LogoutButton } from './logout-button';
 import { DeleteAccountButton } from './delete-account-button';
 import { isAdminEmail } from '@/lib/admin';
 import { Badge } from '@/components/ui/badge';
+import { RequestMoreCredits } from '@/app/(app)/components/request-more-credits';
+import { MAX_SEARCHES_PER_USER } from '../search/search';
 
 export default async function Page() {
   const session = await getCachedSession();
@@ -15,6 +17,11 @@ export default async function Page() {
     .select({ count: sql<number>`count(*)` })
     .from(schema.queriesTable)
     .where(eq(schema.queriesTable.userId, session!.user.id));
+
+  const usagePercent = Math.min(
+    (count / MAX_SEARCHES_PER_USER) * 100,
+    100
+  );
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
@@ -47,17 +54,23 @@ export default async function Page() {
           <div className="border rounded-lg p-4 bg-card">
             <div className="flex items-baseline gap-2">
               <span className="text-2xl font-semibold">{count}</span>
-              <span className="text-muted-foreground">/ 10 searches</span>
+              <span className="text-muted-foreground">
+                / {MAX_SEARCHES_PER_USER} searches
+              </span>
             </div>
             <div className="mt-3 h-2 bg-secondary rounded-full overflow-hidden">
               <div
                 className="h-full bg-primary transition-all"
-                style={{ width: `${Math.min((count / 10) * 100, 100)}%` }}
+                style={{ width: `${usagePercent}%` }}
               />
             </div>
-            <button className="mt-4 text-sm text-primary hover:underline">
-              Request more credits
-            </button>
+            <div className="mt-4">
+              <RequestMoreCredits
+                variant="inline"
+                limit={MAX_SEARCHES_PER_USER}
+                used={count}
+              />
+            </div>
           </div>
         </section>
 

@@ -1,7 +1,8 @@
 import { headers } from 'next/headers';
-import { search } from '../search';
+import { search, MAX_SEARCHES_PER_USER } from '../search';
 import { auth } from '@/lib/auth';
 import { SearchResultList } from '@/components/search-result-list';
+import { RequestMoreCredits } from '@/app/(app)/components/request-more-credits';
 
 export async function SearchResults({ q }: { q: string }) {
   const session = await auth.api.getSession({ headers: await headers() });
@@ -15,7 +16,21 @@ export async function SearchResults({ q }: { q: string }) {
     return null;
   }
 
-  const results = await search(q, { userId });
+  const searchResponse = await search(q, { userId });
+
+  if (searchResponse.status === 'limit') {
+    return (
+      <div className="py-4">
+        <RequestMoreCredits
+          variant="callout"
+          limit={MAX_SEARCHES_PER_USER}
+          used={searchResponse.used}
+        />
+      </div>
+    );
+  }
+
+  const results = searchResponse.results;
 
   if (!results.length) {
     return (

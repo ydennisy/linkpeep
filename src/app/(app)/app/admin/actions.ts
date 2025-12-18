@@ -31,8 +31,20 @@ export async function runAdminSearch(
 
   try {
     const session = await getAdminSessionOrThrow();
-    const results = await search(rawQuery, { userId: session.user.id });
-    return { query: rawQuery, results };
+    const searchResponse = await search(rawQuery, {
+      userId: session.user.id,
+      skipLimit: true,
+    });
+
+    if (searchResponse.status !== 'ok') {
+      return {
+        query: rawQuery,
+        results: [],
+        error: 'Unable to run search right now. Please try again.',
+      };
+    }
+
+    return { query: rawQuery, results: searchResponse.results };
   } catch (error) {
     console.error('Admin search failed:', error);
     return {
@@ -48,7 +60,9 @@ export type SaveExamplesResponse = {
   success?: string;
 };
 
-export async function saveExampleQuery(formData: FormData): Promise<SaveExamplesResponse> {
+export async function saveExampleQuery(
+  formData: FormData
+): Promise<SaveExamplesResponse> {
   try {
     await getAdminSessionOrThrow();
   } catch (error) {
@@ -56,9 +70,7 @@ export async function saveExampleQuery(formData: FormData): Promise<SaveExamples
     return { error: 'You are not authorized to save examples.' };
   }
 
-  const normalizedSlug = generateSlug(
-    (formData.get('slug') ?? '').toString()
-  );
+  const normalizedSlug = generateSlug((formData.get('slug') ?? '').toString());
   const query = (formData.get('query') ?? '').toString().trim();
   const rawResults = (formData.get('results') ?? '').toString();
 

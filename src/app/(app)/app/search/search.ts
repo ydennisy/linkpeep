@@ -4,8 +4,11 @@ import Exa from 'exa-js';
 import { GoogleGenAI } from '@google/genai';
 import { unstable_cache } from 'next/cache';
 import markdownit from 'markdown-it';
+import { eq, sql } from 'drizzle-orm';
 import { config } from '@/config';
 import { db, schema } from '@/db';
+
+export const MAX_SEARCHES_PER_USER = 10;
 
 const exa = new Exa(config.exaApiKey);
 const ai = new GoogleGenAI({ apiKey: config.geminiApiKey });
@@ -68,13 +71,53 @@ const cachedAnswer = unstable_cache(
   { revalidate: 60 * 60 * 6, tags: ['answer'] }
 );
 
-export async function search(query: string, opts: { userId: string | null }) {
+export type SearchResult = {
+  id: string;
+  title: string;
+  text: string;
+  url: string;
+  publishedDate?: string | null;
+  answer: string;
+  relevant: boolean;
+};
+
+export type SearchResponse =
+  | {
+      status: 'ok';
+      results: SearchResult[];
+      used: number;
+      remaining: number;
+    }
+  | { status: 'limit'; used: number; remaining: number };
+
+type SearchOptions = { userId: string | null; skipLimit?: boolean };
+
+export async function search(
+  query: string,
+  opts: SearchOptions
+): Promise<SearchResponse> {
+  const { userId, skipLimit = false } = opts;
+  let used = 0;
+
   // TODO: fix this API, we use this in a script which is why we allow a `null` user
-  if (opts.userId) {
+  if (userId) {
+    const [{ count }] = await db
+      .select({ count: sql<number>`count(*)` })
+      .from(schema.queriesTable)
+      .where(eq(schema.queriesTable.userId, userId));
+
+    used = count;
+
+    if (!skipLimit && used >= MAX_SEARCHES_PER_USER) {
+      return { status: 'limit', used, remaining: 0 };
+    }
+
     const id = randomUUID();
     await db
       .insert(schema.queriesTable)
-      .values({ id, createdAt: new Date(), query, userId: opts.userId });
+      .values({ id, createdAt: new Date(), query, userId });
+
+    used += 1;
   }
 
   const exaResults = await cachedExaSearch(query);
@@ -101,5 +144,8 @@ export async function search(query: string, opts: { userId: string | null }) {
     })
   );
 
-  return results.filter((a) => a.relevant);
+  const filteredResults = results.filter((a) => a.relevant);
+  const remaining = Math.max(MAX_SEARCHES_PER_USER - used, 0);
+
+  return { status: 'ok', results: filteredResults, used, remaining };
 }
