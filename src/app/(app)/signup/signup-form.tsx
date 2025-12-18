@@ -56,7 +56,10 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
   async function onOAuth(provider: 'google') {
     setBusy(true);
     setError(null);
-    const { error } = await authClient.signIn.social({ provider });
+    const { error } = await authClient.signIn.social({
+      provider,
+      callbackURL: next,
+    });
     if (error) setError(error.message || 'Sign up failed');
     setBusy(false);
   }
