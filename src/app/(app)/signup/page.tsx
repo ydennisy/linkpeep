@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { SignupForm } from './signup-form';
 
 export const metadata = {
@@ -9,7 +10,9 @@ export default function Page() {
   return (
     <div className="flex min-h-svh w-full items-center justify-center">
       <div className="w-full max-w-sm">
-        <SignupForm />
+        <Suspense fallback={<div>Loading...</div>}>
+          <SignupForm />
+        </Suspense>
       </div>
     </div>
   );
