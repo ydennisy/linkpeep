@@ -8,7 +8,7 @@ import { eq, sql } from 'drizzle-orm';
 import { config } from '@/config';
 import { db, schema } from '@/db';
 
-export const MAX_SEARCHES_PER_USER = 10;
+export const MAX_SEARCHES_PER_USER = 50;
 
 const exa = new Exa(config.exaApiKey);
 const ai = new GoogleGenAI({ apiKey: config.geminiApiKey });
